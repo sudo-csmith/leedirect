@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- options.html: the settings page for adding, editing, deleting, exporting
+     and importing rules. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>leedirect · settings</title>
+  <link rel="stylesheet" href="theme.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body class="page">
+  <header class="top wrap">
+    <img src="icons/icon48.png" width="32" height="32" alt="">
+    <h1 class="prompt"><span class="sigil">$</span> leedirect <span class="flag">--settings</span><span class="cursor" aria-hidden="true"></span></h1>
+  </header>
+
+  <main class="wrap">
+    <p class="lede">Redirects a site's feed to its creator page, so you can post without scrolling.</p>
+
+    <div id="access" class="banner" hidden>
+      <p id="access-text"></p>
+      <button id="access-button" type="button" class="primary"></button>
+    </div>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="rules-title">
+      <div class="section-head">
+        <h2 id="rules-title">rules <span id="count" class="muted"></span></h2>
+        <button id="new" type="button" class="primary">+ new rule</button>
+      </div>
+      <ul id="rules" class="rows big"></ul>
+    </section>
+
+    <section id="editor" aria-labelledby="editor-title" hidden>
+      <h2 id="editor-title">new rule</h2>
+      <form id="form" novalidate>
+        <label>name
+          <input name="name" maxlength="60" placeholder="Example → Example Studio" autocomplete="off">
+        </label>
+        <label>sites <span class="hint">one per line; list both forms if the site uses both</span>
+          <textarea name="hosts" rows="2" placeholder="example.com&#10;www.example.com" spellcheck="false"></textarea>
+        </label>
+        <label>feed addresses <span class="hint">paths, one per line</span>
+          <textarea name="feed" rows="4" placeholder="/&#10;/explore/**" spellcheck="false"></textarea>
+        </label>
+        <dl class="syntax">
+          <dt><code>/</code></dt><dd>the home page only</dd>
+          <dt><code>/explore</code></dt><dd>that page only</dd>
+          <dt><code>/explore/**</code></dt><dd>that page and everything under it</dd>
+          <dt><code>*</code></dt><dd>any text within one part of the path, as in <code>/*/live</code></dd>
+          <dt><code>?</code></dt><dd>one letter, as in <code>/??</code> for <code>/en</code></dd>
+        </dl>
+        <p class="hint">The part of an address after <code>?</code> is ignored. Sign-in pages are never redirected.</p>
+        <label>go to
+          <input name="destination" type="url" placeholder="https://studio.example.com/" autocomplete="off" spellcheck="false">
+        </label>
+        <ul id="errors" class="errors" role="alert"></ul>
+        <div class="actions">
+          <button type="submit" class="primary">save</button>
+          <button type="button" id="cancel">cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="backup-title">
+      <h2 id="backup-title">backup</h2>
+      <div class="actions">
+        <button id="export" type="button">export rules</button>
+        <button id="import-merge" type="button">import · add to mine</button>
+        <button id="import-replace" type="button">import · replace mine</button>
+        <button id="restore" type="button">add ready-made rules back</button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    <section aria-labelledby="sees-title">
+      <h2 id="sees-title">what it can see</h2>
+      <ul class="facts">
+        <li>The addresses of tabs on the sites you allowed.</li>
+        <li>On any other site, only the address of the current tab, and only when you pick an item from the icon's right-click menu.</li>
+        <li>Never page content, passwords, cookies or browsing history.</li>
+        <li>Your rules stay in this browser on this device. It sends nothing anywhere and makes no network requests.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

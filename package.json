@@ -1,0 +1,11 @@
+{
+  "name": "leedirect",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Redirect extension: sends a site's feed to its creator page.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "icons": "node tools/make-icons.mjs"
+  }
+}
