@@ -3,7 +3,22 @@
 The unit tests cover address matching and rule storage. These steps cover what
 only a real browser can show. Tick each one off.
 
-## Install
+## Install with the installer (Windows)
+
+- [ ] Run `leedirect-<version>-setup.exe`. The pages say it is unofficial,
+      show the MIT License, and ask for no administrator rights.
+- [ ] The "One last step in Brave" page shows the folder, and Ctrl+V in
+      Notepad pastes that same path. **Copy** works too.
+- [ ] Finish, with **Open Brave's Extensions page** ticked → Brave opens
+      `brave://extensions`. If it opens a blank tab instead, note it.
+- [ ] Developer mode on → **Load unpacked** → Ctrl+V into the *Folder* box →
+      **Select Folder** → leedirect appears.
+- [ ] Run the installer again. The page says "updated". Press the reload arrow
+      on leedirect's card, and it still works.
+- [ ] Windows Settings → Apps lists **leedirect** with its icon. Uninstalling
+      first asks you to remove it from Brave too, then removes its folder.
+
+## Install by hand
 
 - [ ] `brave://extensions` → Developer mode on → **Load unpacked** → choose the
       `extension` folder.

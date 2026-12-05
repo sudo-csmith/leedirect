@@ -124,3 +124,7 @@ dl.syntax dd { margin: 0; }
 p.hint { margin: -6px 0 0; }
 .errors { margin: 0; padding-left: 18px; color: var(--red); font-size: 13px; }
 .errors:empty { display: none; }
+
+/* ---- legal footer ---- */
+footer.legal { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 40px; color: var(--muted); font-size: 12px; }
+footer.legal p { margin: 0; max-width: 70ch; }
